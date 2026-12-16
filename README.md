@@ -5,6 +5,10 @@ patrol robot that runs **on its own, with no laptop**: it drives a recorded rout
 corridor, avoids people and obstacles, returns to its charger when the battery is low, recharges,
 and goes out again — started and stopped with the buttons on the robot.
 
+**Made by** Mohamed Emad ([g202521210@kfupm.edu.sa](mailto:g202521210@kfupm.edu.sa)) and
+Ashraf Dessouky ([g202529430@kfupm.edu.sa](mailto:g202529430@kfupm.edu.sa)), under the supervision of
+**Dr. Md. Shafiullah**, Lab Committee, Systems and Control Department.
+
 **Project website:** https://mohamed15elhgrse.github.io/turtlebot4-autonomous-patrol/
 
 **Videos of the robot:** on the [website](https://mohamed15elhgrse.github.io/turtlebot4-autonomous-patrol/#videos) (files in `docs/videos/`).
@@ -37,7 +41,8 @@ and goes out again — started and stopped with the buttons on the robot.
 13. [Tuning](#tuning)
 14. [Troubleshooting](#troubleshooting)
 15. [What we learned (engineering notes)](#what-we-learned-engineering-notes)
-16. [License](#license)
+16. [Team](#team)
+17. [License](#license)
 
 ---
 
@@ -415,6 +420,14 @@ These cost us the most time; they may save you some.
 9. **The MPPI controller tuned on a laptop is too heavy for a Pi 4**: 10 Hz, 1000 samples and
    28 steps keep the same look-ahead at a fraction of the CPU.
 10. **Repeated `/start_motor` calls can lock up the RPLIDAR driver**, so the LIDAR stays running on the dock.
+
+## Team
+
+| | |
+|---|---|
+| **Mohamed Emad** | [g202521210@kfupm.edu.sa](mailto:g202521210@kfupm.edu.sa) |
+| **Ashraf Dessouky** | [g202529430@kfupm.edu.sa](mailto:g202529430@kfupm.edu.sa) |
+| **Supervisor** | Dr. Md. Shafiullah, Lab Committee, Systems and Control Department |
 
 ## License
 
