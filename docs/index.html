@@ -64,6 +64,14 @@
   .flow .node { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
   .flow .node.key { border-color: var(--accent); color: var(--accent); font-weight: 600; }
   .flow .arrow { color: var(--muted); }
+  .videos { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); align-items: start; }
+  .videos .wide { grid-column: 1 / -1; }
+  @media (max-width: 900px) { .videos { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .videos { grid-template-columns: 1fr; } }
+  .videos figure { padding: 10px; }
+  .videos video { width: 100%; height: auto; display: block; border-radius: 6px; background: #0d1512; }
+  .videos .wide video { aspect-ratio: 16 / 9; object-fit: contain; }
+  .videos .tall video { aspect-ratio: 9 / 16; object-fit: cover; }
   .note { border-left: 3px solid var(--warn); padding: 8px 12px; background: var(--surface); border-radius: 0 8px 8px 0; color: var(--muted); font-size: 15px; }
   footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 </style>
@@ -74,6 +82,7 @@
     <nav>
       <a class="brand" href="#">TurtleBot 4 Patrol</a>
       <a href="#features">Features</a>
+      <a href="#videos">Videos</a>
       <a href="#how">How it works</a>
       <a href="#map">Map &amp; route</a>
       <a href="#challenges">Challenges</a>
@@ -106,6 +115,20 @@
         <div class="card"><div class="stat">100 %</div><h3>Recharge, repeat</h3><p>On the dock at 60 % or less it charges to full, then leaves on its own.</p></div>
         <div class="card"><div class="stat">2 s</div><h3>One-button control</h3><p>Hold button 3 to start, button 4 to stop and dock. No laptop, no joystick.</p></div>
         <div class="card"><div class="stat">0</div><h3>Laptop needed</h3><p>Starts by itself at power-on: clock sync, navigation, then waits for button 3.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <h2>See it in action</h2>
+      <p class="sub">Filmed in the department. The videos are silent; the two long patrols are sped up.</p>
+      <div class="videos">
+        <figure class="tall"><video class="vid" controls muted playsinline preload="none" poster="videos/lab-dock.jpg" src="videos/lab-dock.mp4" aria-label="The robot moves around the lab near the desk and its charging dock"></video><figcaption>Leaving and returning to the dock (65 s)</figcaption></figure>
+        <figure class="tall"><video class="vid" controls muted playsinline preload="none" poster="videos/open-area.jpg" src="videos/open-area.mp4" aria-label="The robot turns and manoeuvres in the carpeted open area next to the sofas"></video><figcaption>Manoeuvring in the open area (49 s)</figcaption></figure>
+        <figure class="tall"><video class="vid" controls muted playsinline preload="none" poster="videos/corridor-patrol.jpg" src="videos/corridor-patrol.mp4" aria-label="The robot patrols along the long carpeted corridor, filmed from behind"></video><figcaption>Corridor patrol (3× speed, 39 s)</figcaption></figure>
+        <figure class="tall"><video class="vid" controls muted playsinline preload="none" poster="videos/junction-patrol.jpg" src="videos/junction-patrol.mp4" aria-label="The robot drives between the patrol points around the corridor junction"></video><figcaption>Patrolling the junction (6× speed, 38 s)</figcaption></figure>
+        <figure class="wide"><video class="vid" controls muted playsinline preload="none" poster="videos/lab-avoiding-people.jpg" src="videos/lab-avoiding-people.mp4" aria-label="The TurtleBot 4 drives across the lab floor between chairs and past a person standing nearby"></video><figcaption>Driving among people and chairs in the lab (47 s)</figcaption></figure>
       </div>
     </div>
   </section>

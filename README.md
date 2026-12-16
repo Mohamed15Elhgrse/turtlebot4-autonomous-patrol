@@ -7,6 +7,8 @@ and goes out again — started and stopped with the buttons on the robot.
 
 **Project website:** https://mohamed15elhgrse.github.io/turtlebot4-autonomous-patrol/
 
+**Videos of the robot:** on the [website](https://mohamed15elhgrse.github.io/turtlebot4-autonomous-patrol/#videos) (files in `docs/videos/`).
+
 | What it does | How |
 |---|---|
 | Patrols an 8-point route in repeated rounds | Nav2 on the robot, route in `route.yaml` |
@@ -68,7 +70,7 @@ The patrol only uses the **LIDAR**. The camera is switched off on the robot to s
 | `start_nav_laptop.sh` | First version: localization + Nav2 on the laptop |
 | `screen_watchdog.py`, `robot/health_monitor.sh`, `robot/batt_listen.py` | Diagnostics we used while debugging |
 | `explore_and_return.py` | Early demo: wander without a map, return, dock |
-| `docs/` | The project website (GitHub Pages) |
+| `docs/` | The project website (GitHub Pages); `docs/videos/` has the robot videos (silent, long patrols sped up) |
 | `presentation/` | Slides from the 26 Oct 2026 progress meeting (laptop-based version at that time) |
 | `legacy/` | Files from earlier stages, kept for reference (laptop hotspot, first on-robot attempt) |
 
