@@ -1,0 +1,5 @@
+frame: map
+# Patrol: dock -> point 1 -> point 2 -> back to the dock (automatic, from dock.yaml) -> dock
+waypoints:
+- {x: 1.24, y: 7.14}
+- {x: 1.51, y: -4.76}

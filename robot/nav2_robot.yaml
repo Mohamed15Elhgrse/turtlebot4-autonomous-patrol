@@ -1,0 +1,39 @@
+# Overrides of nav2_laptop.yaml for running Nav2 ON THE ROBOT (Raspberry Pi 4).
+# Loaded after nav2_laptop.yaml by robot/nav_robot.launch.py; everything not listed here stays.
+#
+# - Lighter MPPI controller (same 2.8 s look-ahead, ~8x less work): with the laptop settings
+#   the Pi missed its 20 Hz control rate and dropped LIDAR scans while driving.
+# - Obstacles independent of height: the Create 3 odometry sinks "below the floor" the longer
+#   the robot drives (-0.35 m after ~20 min). The voxel layer only kept obstacles between
+#   -1.0 and +0.6 m in that sinking frame, so on a long patrol every obstacle would vanish.
+#   The LIDAR scans one flat plane, so height carries no information: a plain obstacle layer
+#   with no height limits sees the scan the same at any drift.
+controller_server:
+  ros__parameters:
+    controller_frequency: 10.0
+    FollowPath:
+      time_steps: 28
+      model_dt: 0.1            # = 1 / controller_frequency
+      batch_size: 1000
+      vx_max: 0.26             # = the velocity smoother cap (laptop: 0.5, never reached)
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      voxel_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        max_obstacle_height: 1000.0
+        min_obstacle_height: -1000.0
+        scan:
+          max_obstacle_height: 1000.0
+          min_obstacle_height: -1000.0
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      obstacle_layer:
+        max_obstacle_height: 1000.0
+        min_obstacle_height: -1000.0
+        scan:
+          max_obstacle_height: 1000.0
+          min_obstacle_height: -1000.0

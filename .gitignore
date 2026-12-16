@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.log
+robot_logs/
+dock_pose.json
+PAUSE
